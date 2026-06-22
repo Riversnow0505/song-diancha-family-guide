@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>宋代点茶 · 亲子共学指南 · 创作者: River</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "STKaiti", "KaiTi", sans-serif;
+    background: #f5f2ec;
+    color: #2c2c2a;
+    padding: 16px 12px 40px;
+    line-height: 1.7;
+  }
+  .container { max-width: 780px; margin: 0 auto; }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    padding: 28px 12px 20px;
+    background: linear-gradient(135deg, #2c3e3a 0%, #3a5a4a 100%);
+    margin: -16px -12px 20px;
+    color: #f5f2ec;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '茶';
+    position: absolute;
+    right: -10px;
+    bottom: -30px;
+    font-size: 140px;
+    opacity: 0.05;
+    font-weight: 900;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 4px;
+  }
+  .header .sub {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+  .header .meta {
+    font-size: 11px;
+    opacity: 0.5;
+    margin-top: 10px;
+  }
+  .header .meta span {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    padding: 0 8px;
+    margin: 0 2px;
+  }
+
+  /* ===== SECTION ===== */
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2c3e3a;
+    margin: 32px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid #5a8a6a;
+  }
+
+  /* ===== INSIGHT ===== */
+  .insight {
+    background: #ece8df;
+    border-left: 4px solid #5a8a6a;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #3a3a2a;
+  }
+  .insight .label {
+    font-size: 10px;
+    color: #5a8a6a;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* ===== KID BUBBLE ===== */
+  .kid-bubble {
+    background: #e8f0e5;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    border: 2px dashed #5a8a6a;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .kid-bubble .label {
+    font-weight: 700;
+    color: #3a6a4a;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid #e0ddd5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+
+  /* ===== HERO ===== */
+  .hero-box {
+    background: linear-gradient(135deg, #3a5a4a, #5a8a6a);
+    border-radius: 14px;
+    padding: 20px;
+    color: #f5f2ec;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .hero-box .big {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .hero-box .sub-text {
+    font-size: 14px;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  /* ===== TOOLS GRID ===== */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tool-card {
+    background: #fafaf6;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid #e8e5dd;
+  }
+  .tool-card .t-emoji { font-size: 28px; }
+  .tool-card .t-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2c3e3a;
+    margin: 4px 0 2px;
+  }
+  .tool-card .t-aka {
+    font-size: 11px;
+    color: #8a8a7a;
+    font-style: italic;
+  }
+  .tool-card .t-desc {
+    font-size: 11px;
+    color: #5a5a4a;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .tool-card .t-star {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 8px;
+    border-radius: 8px;
+    margin-top: 6px;
+  }
+
+  /* ===== JIANZHAN ILLUSTRATION ===== */
+  .jianzan-viz {
+    background: #fafaf6;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 10px;
+    text-align: center;
+    border: 1px solid #e8e5dd;
+  }
+  .jianzan-viz svg { max-width: 100%; height: auto; }
+
+  /* ===== STEP FLOW ===== */
+  .step-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    margin: 16px 0 8px;
+  }
+  .step-flow::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 20px;
+    bottom: 20px;
+    width: 3px;
+    background: linear-gradient(to bottom, #5a8a6a, #8aaa8a, #c4d4c4);
+    border-radius: 2px;
+  }
+  .sf-step {
+    display: flex;
+    gap: 16px;
+    padding: 6px 0;
+    position: relative;
+    z-index: 1;
+  }
+  .sf-num-col {
+    width: 56px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .sf-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #5a8a6a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #3a5a4a;
+    flex-shrink: 0;
+  }
+  .sf-body {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e8e5dd;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .sf-body .sf-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2c3e3a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sf-body .sf-aka {
+    font-size: 12px;
+    color: #8a8a7a;
+    font-style: italic;
+  }
+  .sf-body .sf-desc {
+    font-size: 13px;
+    color: #4a4a3a;
+    margin-top: 5px;
+    line-height: 1.6;
+  }
+  .sf-body .sf-tip {
+    font-size: 11px;
+    color: #5a8a6a;
+    margin-top: 4px;
+    padding: 3px 8px;
+    background: #e8f0e5;
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  /* ===== COMPARISON ===== */
+  .vs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .vs-card {
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .vs-song { background: #ece8df; border: 2px solid #5a8a6a; }
+  .vs-modern { background: #f0ece5; border: 2px solid #8a7a5a; }
+  .vs-card .vemoji { font-size: 26px; }
+  .vs-card .vname { font-size: 15px; font-weight: 700; margin: 4px 0; }
+  .vs-card .vitem { font-size: 12px; padding: 3px 0; border-bottom: 1px solid #e0ddd5; }
+  .vs-card .vitem:last-child { border-bottom: none; }
+
+  /* ===== CHABAIXI ===== */
+  .chabaixi-box {
+    background: linear-gradient(135deg, #2c3e3a, #4a5a4a);
+    border-radius: 14px;
+    padding: 18px;
+    color: #f5f2ec;
+    margin: 12px 0;
+  }
+  .chabaixi-box .cb-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .chabaixi-box .cb-sub {
+    font-size: 13px;
+    opacity: 0.7;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  /* ===== TABLE ===== */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    margin-top: 10px;
+  }
+  .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 420px;
+  }
+  .table-wrap th {
+    background: #2c3e3a;
+    color: #f5f2ec;
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .table-wrap td {
+    padding: 9px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e8e5dd;
+    background: #fff;
+  }
+  .table-wrap .lbl {
+    font-weight: 600;
+    color: #2c3e3a;
+    background: #f0ede5;
+    text-align: left;
+  }
+
+  /* ===== TIP BOX ===== */
+  .tip-box {
+    background: #fff;
+    border: 1px solid #e8e5dd;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 10px 0;
+  }
+  .tip-box .tip-title {
+    font-weight: 700;
+    color: #2c3e3a;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .tip-box ul {
+    list-style: none;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .tip-box ul li::before { content: "🍵 "; }
+
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #9a9a8a;
+    margin-top: 36px;
+    border-top: 1px solid #e0ddd5;
+    padding-top: 16px;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 10px 8px 30px; }
+    .header { margin: -10px -8px 16px; padding: 22px 8px 18px; }
+    .header h1 { font-size: 22px; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .vs-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <h1>宋代点茶 · 亲子共学</h1>
+    <div class="sub">「矮纸斜行闲作草，晴窗细乳戏分茶」——陆游</div>
+    <div class="meta"><span>📅 2026-06-20 · 武夷山酒店</span> <span>创作者: River</span></div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero-box">
+    <div class="big">一千年前的宋朝人<br>把喝茶玩成了艺术</div>
+    <div class="sub-text">
+      你以为拉花是咖啡师的专利？<br>
+      宋朝人只用一根竹刷一碗水，<br>
+      就能在茶汤上"画"出花鸟虫鱼 🎨
+    </div>
+  </div>
+
+  <!-- ===== KID OPENING ===== -->
+  <div class="kid-bubble">
+    <span class="label">🧒 爸爸和女儿的对话</span>
+    女儿问："爸爸，我们平时泡茶是把茶叶扔杯子里倒水，他们宋朝人怎么还要'打'茶呢？"<br>
+    爸爸说："因为宋朝人喝茶跟我们完全不一样——他们不泡茶叶，而是把茶磨成<strong>粉</strong>，再用竹刷子<strong>打</strong>出泡沫。就像你用筷子打鸡蛋一样，打出满满一层泡沫才好喝！"<br>
+    女儿："哇，那不就是古代版的……<strong>抹茶拿铁</strong>？"<br>
+    爸爸："没错！日本的抹茶，就是从我们宋朝学过去的！"
+  </div>
+
+  <!-- ===== 1. 什么是点茶 ===== -->
+  <div class="section-title">🍵 什么是"点茶"？</div>
+
+  <div class="insight">
+    <span class="label">一句话搞懂</span><br>
+    <strong>点茶</strong>是宋代（960-1279年）最流行的喝茶方式：把茶饼磨成极细的粉，放入碗中，注入热水，用竹刷（茶筅）快速搅打出绵密泡沫——<strong>不泡、不煮，而是"打"出来的茶</strong>。
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700;color:#2c3e3a;margin-bottom:8px;">📜 从"煮"到"点"的进化</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div style="background:#f0ede5;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:22px;">🍲</div>
+        <div style="font-weight:600;font-size:13px;color:#2c3e3a;margin-top:2px;">唐朝 · 煮茶</div>
+        <div style="font-size:11px;color:#6a6a5a;margin-top:2px;">茶饼掰碎扔锅里煮<br>加盐、葱、姜、枣<br>像煮一锅汤</div>
+      </div>
+      <div style="background:#e8f0e5;border-radius:10px;padding:12px;text-align:center;border:2px solid #5a8a6a;">
+        <div style="font-size:22px;">🫖</div>
+        <div style="font-weight:600;font-size:13px;color:#3a5a4a;margin-top:2px;">宋朝 · 点茶</div>
+        <div style="font-size:11px;color:#5a6a4a;margin-top:2px;">茶磨成粉→注水→击拂<br>打出绵密泡沫<br>追求极致感官</div>
+      </div>
+      <div style="background:#f0ede5;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:22px;">☕</div>
+        <div style="font-weight:600;font-size:13px;color:#2c3e3a;margin-top:2px;">明朝 · 泡茶</div>
+        <div style="font-size:11px;color:#6a6a5a;margin-top:2px;">茶叶直接冲泡<br>就是我们今天的方式<br>简单方便</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#7a7a6a;margin-top:8px;text-align:center;">
+      唐朝煮着喝 → 宋朝打着喝 → 明朝泡着喝 → 今天我们继承的是明朝的方式
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="label">💡 宋徽宗：史上最懂茶的皇帝</span><br>
+    宋徽宗赵佶，当了皇帝不批奏章，却亲笔写了一本<strong>《大观茶论》</strong>——专讲怎么点茶。一个皇帝亲自写书教人喝茶，这在全世界历史上独一份。他还亲自点茶赐给大臣，是真正的"茶道天子"。可惜后来北宋被金兵灭了，徽宗被掳走——茶艺精湛也救不了国，但他的《大观茶论》流传千年。
+  </div>
+
+  <!-- ===== 2. 点茶器具 ===== -->
+  <div class="section-title">🏺 点茶器具 · 你桌上这些是什么？</div>
+
+  <div class="insight">
+    <span class="label">🎯 先认工具</span><br>
+    酒店给你准备的器具可能不会全部都有，但核心是这几样。你和女儿先认一认，等下用起来就不会懵了。古人给每件器具都起了"官名"，特别有趣。
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="t-emoji">🥣</div>
+      <div class="t-name">茶盏（建盏）</div>
+      <div class="t-aka">古称「陶宝文」</div>
+      <div class="t-desc">盛茶汤的碗。宋代推崇<strong>建窑黑釉盏</strong>，因为黑碗衬白沫最好看</div>
+      <span class="t-star" style="background:#5a8a6a;color:#fff;">核心</span>
+    </div>
+    <div class="tool-card">
+      <div class="t-emoji">🥢</div>
+      <div class="t-name">茶筅</div>
+      <div class="t-aka">古称「竺副帅」</div>
+      <div class="t-desc">竹制的击拂工具，像小竹刷。就是它把茶汤打出泡沫的</div>
+      <span class="t-star" style="background:#5a8a6a;color:#fff;">核心</span>
+    </div>
+    <div class="tool-card">
+      <div class="t-emoji">🫖</div>
+      <div class="t-name">汤瓶（执壶）</div>
+      <div class="t-aka">古称「汤提点」</div>
+      <div class="t-desc">注水用的细嘴壶。嘴要细，水流才能精准控制</div>
+      <span class="t-star" style="background:#5a8a6a;color:#fff;">核心</span>
+    </div>
+    <div class="tool-card">
+      <div class="t-emoji">🥄</div>
+      <div class="t-name">茶匙</div>
+      <div class="t-aka">古称「罗枢密」</div>
+      <div class="t-desc">舀茶粉、调茶膏用的小勺子</div>
+      <span class="t-star" style="background:#c4d4c4;color:#3a5a4a;">辅助</span>
+    </div>
+    <div class="tool-card">
+      <div class="t-emoji">📦</div>
+      <div class="t-name">茶盒</div>
+      <div class="t-aka">古称「麯尘宫」</div>
+      <div class="t-desc">装茶粉的容器。茶粉极细，需密封防潮</div>
+      <span class="t-star" style="background:#c4d4c4;color:#3a5a4a;">辅助</span>
+    </div>
+    <div class="tool-card">
+      <div class="t-emoji">🧻</div>
+      <div class="t-name">茶巾</div>
+      <div class="t-aka">古称「司职方」</div>
+      <div class="t-desc">擦拭茶具、保持桌面干爽的布巾</div>
+      <span class="t-star" style="background:#c4d4c4;color:#3a5a4a;">辅助</span>
+    </div>
+  </div>
+
+  <!-- ===== 建盏图解 ===== -->
+  <div class="card">
+    <div style="font-weight:700;color:#2c3e3a;margin-bottom:6px;">🥣 重点认识：建盏</div>
+    <div class="jianzan-viz">
+      <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bowl shape -->
+        <ellipse cx="170" cy="100" rx="90" ry="28" fill="#1a1a1a"/>
+        <path d="M80,100 Q80,160 170,165 Q260,160 260,100" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- Rabbit hair lines -->
+        <line x1="100" y1="105" x2="95" y2="150" stroke="#8a7a5a" stroke-width="0.8" opacity="0.6"/>
+        <line x1="115" y1="108" x2="112" y2="158" stroke="#8a7a5a" stroke-width="0.8" opacity="0.5"/>
+        <line x1="130" y1="110" x2="128" y2="162" stroke="#8a7a5a" stroke-width="0.8" opacity="0.7"/>
+        <line x1="145" y1="111" x2="144" y2="164" stroke="#8a7a5a" stroke-width="0.8" opacity="0.5"/>
+        <line x1="170" y1="112" x2="170" y2="165" stroke="#8a7a5a" stroke-width="0.8" opacity="0.6"/>
+        <line x1="195" y1="111" x2="196" y2="164" stroke="#8a7a5a" stroke-width="0.8" opacity="0.5"/>
+        <line x1="210" y1="110" x2="212" y2="162" stroke="#8a7a5a" stroke-width="0.8" opacity="0.7"/>
+        <line x1="225" y1="108" x2="228" y2="158" stroke="#8a7a5a" stroke-width="0.8" opacity="0.5"/>
+        <line x1="240" y1="105" x2="245" y2="150" stroke="#8a7a5a" stroke-width="0.8" opacity="0.6"/>
+        <!-- Foam on top -->
+        <ellipse cx="170" cy="98" rx="75" ry="18" fill="#f5f2ec" opacity="0.9"/>
+        <ellipse cx="150" cy="92" rx="20" ry="8" fill="#fff" opacity="0.7"/>
+        <ellipse cx="190" cy="94" rx="15" ry="6" fill="#fff" opacity="0.6"/>
+        <!-- Labels -->
+        <text x="170" y="185" text-anchor="middle" font-size="11" fill="#2c3e3a" font-weight="600">兔毫盏 · 黑釉银毫</text>
+        <line x1="30" y1="80" x2="80" y2="95" stroke="#5a8a6a" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="10" y="76" font-size="9" fill="#5a8a6a">碗口</text>
+        <line x1="30" y1="120" x2="85" y2="120" stroke="#8a7a5a" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="10" y="118" font-size="9" fill="#8a7a5a">兔毫纹</text>
+        <line x1="310" y1="95" x2="250" y2="98" stroke="#5a5a5a" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="285" y="90" font-size="9" fill="#5a5a5a">白沫</text>
+        <line x1="310" y1="140" x2="255" y2="140" stroke="#8a7a5a" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="285" y="136" font-size="9" fill="#8a7a5a">厚胎保温</text>
+      </svg>
+    </div>
+    <div style="font-size:13px;color:#4a4a3a;margin-top:6px;line-height:1.6;">
+      宋徽宗在《大观茶论》里说："盏色贵青黑，<strong>玉毫条达者为上</strong>。"说的就是这种黑釉带银色细纹的<strong>兔毫盏</strong>，产自福建建阳（离武夷山不远！）。为什么用黑碗？因为宋代斗茶比谁的茶沫<strong>白</strong>——黑碗白沫，对比最强烈。
+    </div>
+  </div>
+
+  <div class="kid-bubble">
+    <span class="label">🧒 给女儿的小知识 · 建盏为什么是黑的？</span>
+    你想想，如果你要在纸上画画，是白纸好还是黑纸好？<br>
+    宋朝人"斗茶"比的是谁打出的泡沫<strong>又白又多又持久</strong>。如果用白碗装白沫，根本看不清对不对？所以聪明的宋朝人用了<strong>黑色的碗</strong>——白沫在黑碗里特别显眼，就像<strong>雪落在黑土地上</strong>一样好看！
+  </div>
+
+  <!-- ===== 3. 七汤点茶法 ===== -->
+  <div class="section-title">✨ 核心体验：七汤点茶法</div>
+
+  <div class="insight">
+    <span class="label">🎯 最重要的部分</span><br>
+    宋徽宗在《大观茶论》里记载，点茶要<strong>注水七次</strong>，每次注水后用茶筅击拂（搅打），称为"七汤"。整个过程不超过几分钟，但每一步都有讲究。你等下在酒店体验的，就是这套流程。
+  </div>
+
+  <div class="step-flow">
+    <!-- 准备 -->
+    <div class="sf-step">
+      <div class="sf-num-col"><div class="sf-num" style="border-color:#8a7a5a;color:#8a7a5a;">0</div></div>
+      <div class="sf-body">
+        <div class="sf-title">🫗 温盏</div>
+        <div class="sf-desc">先用热水烫一遍茶盏，让碗暖起来。宋人说"冷盏茶不浮"——碗不够热，泡沫打不出来。</div>
+        <span class="sf-tip">💡 就像做蛋糕前先预热烤箱</span>
+      </div>
+    </div>
+
+    <!-- 一汤 -->
+    <div class="sf-step">
+      <div class="sf-num-col"><div class="sf-num">1</div></div>
+      <div class="sf-body">
+        <div class="sf-title">🥄 调膏 <span class="sf-aka">· 第一汤</span></div>
+        <div class="sf-desc">取2-3勺茶粉放入温好的盏中，注入<strong>少量</strong>热水（刚没过茶粉），用茶筅慢慢调成浓稠的"茶膏"。水不能多，要像调芝麻酱那样调成糊状。</div>
+        <span class="sf-tip">💡 这一步像和面，先调成面团再加水</span>
+      </div>
+    </div>
+
+    <!-- 二汤 -->
+    <div class="sf-step">
+      <div class="sf-num-col"><div class="sf-num">2</div></div>
+      <div class="sf-body">
+        <div class="sf-title">💧 注水击拂 <span class="sf-aka">· 第二汤</span></div>
+        <div class="sf-desc">沿盏壁注水到2/5处，开始<strong>击拂</strong>——胳膊不动，手腕快速画"N"或"W"形搅动。茶汤开始出现泡沫。</div>
+        <span class="sf-tip">💡 像用打蛋器打蛋清，手腕要快</span>
+      </div>
+    </div>
+
+    <!-- 三汤 -->
+    <div class="sf-step">
+      <div class="sf-num-col"><div class="sf-num">3</div></div>
+      <div class="sf-body">
+        <div class="sf-title">💨 加速击拂 <span class="sf-aka">· 第三汤</span></div>
+        <div class="sf-desc">注水到1/2处，击拂速度加快。此时泡沫大量产生，像云朵一样涌起来。这一汤最关键——<strong>泡沫的"底子"在此成型</strong>。</div>
+        <span class="sf-tip">💡 这时候手臂会酸，坚持住！</span>
+      </div>
+    </div>
+
+    <!-- 四汤 -->
+    <div class="sf-step">
+      <div class="sf-num-col"><div class="sf-num">4</div></div>
+      <div class="sf-body">
+        <div class="sf-title">🌊 轻柔调节 <span class="sf-aka">· 第四汤</span></div>
+        <div class="sf-desc">注水到4/5处，击拂放缓。如果泡沫大泡多，慢一点把它打细；如果泡沫少，加快速度。这一步是<strong>"调"</strong>，不是"打"。</div>
+        <span class="sf-tip">💡 像调音量——大了调小，小了调大</span>
+      </div>
+    </div>
+
+    <!-- 五汤 -->
+    <div class="sf-step">
+      <div class="sf-num-col"><div class="sf-num">5</div></div>
+      <div class="sf-body">
+        <div class="sf-title">☁️ 精修细腻 <span class="sf-aka">· 第五汤</span></div>
+        <div class="sf-desc">注水接近满盏。此时击拂时间可以长一些——<strong>打得越久，泡沫越白、越细腻、越浓稠</strong>。茶汤表面开始像奶油一样。</div>
+        <span class="sf-tip">💡 这一步是拉开差距的关键</span>
+      </div>
+    </div>
+
+    <!-- 六汤 -->
+    <div class="sf-step">
+      <div class="sf-num-col"><div class="sf-num">6</div></div>
+      <div class="sf-body">
+        <div class="sf-title">🪶 收紧汤花 <span class="sf-aka">· 第六汤</span></div>
+        <div class="sf-desc">如果泡沫已经丰富，只需缓慢搅拌收紧。让大泡消失，小泡排列整齐，像<strong>绸缎一样</strong>服帖。</div>
+      </div>
+    </div>
+
+    <!-- 七汤 -->
+    <div class="sf-step">
+      <div class="sf-num-col"><div class="sf-num" style="border-color:#b8863a;color:#b8863a;">7</div></div>
+      <div class="sf-body" style="border-color:#b8863a;background:#fcf8f0;">
+        <div class="sf-title">🏆 完成 <span class="sf-aka">· 第七汤</span></div>
+        <div class="sf-desc">最后一次注水到七分满，轻柔击拂收尾。此时茶汤表面应有<strong>厚厚一层洁白泡沫</strong>，"咬盏"不散——就是成功的点茶！可以品饮，也可以进行茶百戏。</div>
+        <span class="sf-tip" style="background:#fcf0e0;color:#b8863a;">🎯 标准：白如雪、稠如膏、久不散</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kid-bubble">
+    <span class="label">🧒 给女儿的小课堂 · 为什么要打七次？</span>
+    你打过鸡蛋吗？刚打的时候都是稀稀的水，打几下就出泡泡了，继续打泡泡越来越多、越来越细，最后变成奶油一样的蛋白霜——<strong>点茶也是一样的道理！</strong><br><br>
+    宋朝人发现，一次注水打不出来好泡沫，要<strong>分七次加水、七次搅打</strong>，每次加一点、打一阵，泡沫才能又白又密又持久。这就像你画画时一层一层上色，比一次涂完好看得多！
+  </div>
+
+  <!-- ===== 4. 茶百戏 ===== -->
+  <div class="section-title">🎨 终极绝技：茶百戏</div>
+
+  <div class="chabaixi-box">
+    <div class="cb-title">茶百戏 · 水丹青</div>
+    <div class="cb-sub">一千年前的"咖啡拉花"，但只用清水</div>
+    <div style="font-size:14px;line-height:1.7;opacity:0.9;">
+      点茶打出泡沫后，高手的"玩法"才刚开始——<strong>用清水在泡沫上作画</strong>。<br>
+      花鸟鱼虫、山水人物、甚至题诗写字，全在茶汤表面一气呵成。<br>
+      这就是宋代的"茶百戏"，也叫"水丹青"或"分茶"。<br><br>
+      陆游写「晴窗细乳戏分茶」，李清照、苏轼都是此中高手。<br>
+      可惜元代以后逐渐失传，直到2009年才被复原。
+    </div>
+  </div>
+
+  <div class="vs-grid">
+    <div class="vs-card vs-song">
+      <div class="vemoji">🍵</div>
+      <div class="vname" style="color:#3a5a4a;">宋代茶百戏</div>
+      <div class="vitem"><strong>材料</strong>：清水</div>
+      <div class="vitem"><strong>画布</strong>：茶汤泡沫</div>
+      <div class="vitem"><strong>工具</strong>：茶匙/清水注</div>
+      <div class="vitem"><strong>难度</strong>：极高（失传600年）</div>
+      <div class="vitem"><strong>历史</strong>：1000+年</div>
+    </div>
+    <div class="vs-card vs-modern">
+      <div class="vemoji">☕</div>
+      <div class="vname" style="color:#8a7a5a;">现代咖啡拉花</div>
+      <div class="vitem"><strong>材料</strong>：牛奶</div>
+      <div class="vitem"><strong>画布</strong>：咖啡液面</div>
+      <div class="vitem"><strong>工具</strong>：拉花缸</div>
+      <div class="vitem"><strong>难度</strong>：中高</div>
+      <div class="vitem"><strong>历史</strong>：约30年</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="label">💡 茶百戏比咖啡拉花难在哪？</span><br>
+    咖啡拉花是两种不同颜色液体（奶和咖啡）的叠加，靠<strong>密度差</strong>成型。而茶百戏只有<strong>清水和茶沫</strong>，通过注水的力度和角度，让泡沫本身产生明暗变化来"画"——泡沫破开处颜色深，未破处颜色浅，全靠手感控制。而且泡沫会消散，必须<strong>几十秒内完成</strong>。这就像在一块正在融化的冰上画画——既要画得快，又要画得好。
+  </div>
+
+  <!-- ===== 5. 斗茶 ===== -->
+  <div class="section-title">⚔️ 宋朝人的"斗茶" · 古代版茶艺大赛</div>
+
+  <div class="card">
+    <div style="font-weight:700;color:#2c3e3a;margin-bottom:8px;">📊 斗茶怎么比？三条标准</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div style="background:#f0ede5;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:20px;">⚪</div>
+        <div style="font-weight:600;font-size:13px;color:#2c3e3a;margin-top:2px;">看汤色</div>
+        <div style="font-size:11px;color:#6a6a5a;margin-top:2px;">茶沫以<strong>纯白</strong>为上<br>青白、灰白、黄白次之</div>
+      </div>
+      <div style="background:#e8f0e5;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:20px;">⏱️</div>
+        <div style="font-weight:600;font-size:13px;color:#3a5a4a;margin-top:2px;">看汤花</div>
+        <div style="font-size:11px;color:#5a6a4a;margin-top:2px;">沫要均匀细密<br>紧"咬"盏壁久不散<br>先出现水痕者输</div>
+      </div>
+      <div style="background:#f0ede5;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:20px;">👅</div>
+        <div style="font-weight:600;font-size:13px;color:#2c3e3a;margin-top:2px;">品茶味</div>
+        <div style="font-size:11px;color:#6a6a5a;margin-top:2px;">色香味综合评判<br>茶汤醇厚为佳</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#7a7a6a;margin-top:8px;font-style:italic;text-align:center;">
+      范仲淹《斗茶歌》：「胜若登山不可攀，输同降将无穷耻」<br>
+      ——赢了比登山还爽，输了比投降还丢人 😂
+    </div>
+  </div>
+
+  <!-- ===== 6. 点茶 vs 日本抹茶 ===== -->
+  <div class="section-title">🌏 点茶 vs 日本抹茶 · 师徒关系</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>宋代点茶</th><th>日本抹茶道</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lbl">起源</td><td>中国宋代（10-13世纪）</td><td>南宋时由日本僧人从中国学回</td></tr>
+        <tr><td class="lbl">茶粉</td><td>蒸青团茶磨粉</td><td>遮阴蒸青绿茶磨粉（同源）</td></tr>
+        <tr><td class="lbl">工具</td><td>茶筅（竹刷）</td><td>茶筅（竹刷，几乎一样）</td></tr>
+        <tr><td class="lbl">碗</td><td>建盏（黑釉）</td><td>乐烧茶碗（风格不同）</td></tr>
+        <tr><td class="lbl">核心动作</td><td>击拂打出泡沫</td><td>同样击拂打出泡沫</td></tr>
+        <tr><td class="lbl">现状</td><td>明代后几近失传，近年复原</td><td>传承至今，成为日本国粹</td></tr>
+        <tr style="border-bottom:2px solid #5a8a6a;">
+          <td class="lbl" style="border-bottom:none;">一句话</td>
+          <td style="color:#3a5a4a;font-weight:600;">师父</td>
+          <td style="color:#8a7a5a;font-weight:600;">徒弟</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <span class="label">💡 师徒关系</span><br>
+    南宋时，日本荣西禅师两次入宋，在天台山学禅并学习点茶法，回国后写了《吃茶养生记》——这是日本茶道的起源。所以<strong>日本抹茶道的根，就在宋朝的点茶</strong>。今天你在武夷山体验点茶，某种意义上是在"寻根"——一千年前，这里就是点茶文化的核心区域。
+  </div>
+
+  <!-- ===== 7. 体验指南 ===== -->
+  <div class="section-title">🎯 酒店体验 · 实操小贴士</div>
+
+  <div class="tip-box">
+    <div class="tip-title">✅ 爸爸和女儿一起做的5件事</div>
+    <ul>
+      <li><strong>先认工具</strong>：和女儿一起指着桌上的器具，说出它们的古名（"这是竺副帅！""这是陶宝文！"）——瞬间有仪式感</li>
+      <li><strong>闻茶粉</strong>：打开茶盒，让女儿先闻一闻茶粉的香气。好茶粉应该有清新的海苔/青草香</li>
+      <li><strong>感受温盏</strong>：让女儿摸一下温过的茶碗（不烫手但温热），告诉她"碗要暖，茶才浮"</li>
+      <li><strong>轮流击拂</strong>：你打一会儿，让女儿也试试——手腕画"N"字，她会觉得很像打鸡蛋，特别有参与感</li>
+      <li><strong>观察泡沫</strong>：打完后让女儿看看茶碗里的白沫，问她"像不像云朵？像不像奶昔？"——再告诉她这就是一千年前的"抹茶拿铁"</li>
+    </ul>
+  </div>
+
+  <div class="tip-box" style="border-color:#b8863a;">
+    <div class="tip-title" style="color:#b8863a;">⚠️ 常见"翻车"提醒</div>
+    <ul>
+      <li><strong>水太多</strong>：调膏时水加多了，茶汤太稀打不出沫。宁可少加，不够再补</li>
+      <li><strong>手腕不动只动胳膊</strong>：用胳膊画圈是错的，要<strong>固定胳膊肘，只动手腕</strong>——像写毛笔字</li>
+      <li><strong>太用力戳</strong>：茶筅是"拂"不是"戳"，不要把茶筅按到碗底使劲磨，要在泡沫层快速轻拂</li>
+      <li><strong>着急加水</strong>：每汤之间要有节奏，等泡沫稳定了再注下一次水</li>
+    </ul>
+  </div>
+
+  <!-- ===== 8. 金句 ===== -->
+  <div class="card" style="text-align:center;background:linear-gradient(135deg,#ece8df,#e8f0e5);border:none;">
+    <div style="font-size:15px;color:#3a5a4a;font-style:italic;line-height:1.8;">
+      「烧香点茶，挂画插花，四般闲事，不宜累家。」<br>
+      <span style="font-size:12px;color:#8a8a7a;">——宋·吴自牧《梦粱录》</span><br><br>
+      <strong style="font-size:14px;color:#2c3e3a;">宋朝人的四件雅事，点茶是其中之一。</strong><br>
+      今天你和女儿在武夷山做的这件事，<br>
+      是一千年前宋朝人最日常的风雅。<br>
+      这杯茶里，有宋朝的审美、有武夷山的茶脉、有父女俩的下午。
+    </div>
+  </div>
+
+  <div class="kid-bubble" style="text-align:center;border-style:solid;">
+    <span class="label">🧒 爸爸 & 女儿 · 今天的小目标</span>
+    <div style="font-size:15px;font-weight:700;color:#3a6a4a;margin-top:6px;">
+      打出一碗"白如雪、稠如膏"的茶汤 🍵<br>
+      然后在泡沫上画一个属于你们的图案 🎨<br>
+      拍下来，这就是你们武夷山之行的<br>
+      <strong>宋代记忆</strong> 📸
+    </div>
+  </div>
+
+  <div class="footer">
+    创作者: River · 📅 2026-06-20 · 武夷山酒店下午时光<br>
+    参考资料：《大观茶论》《茶录》《梦粱录》及点茶复原研究<br>
+    和女儿一起，把一千年前的风雅端在手里 🍵
+  </div>
+
+</div>
+</body>
+</html>
